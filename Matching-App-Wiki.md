@@ -5,11 +5,19 @@
 4. Wanneer ik een specifiek album niet kan vinden, wil ik dit album kunnen toevoegen aan de database, om zo andere gebruikers in staat te stellen kennis te maken met dat specifieke album.
 5. Wanneer een album mij interessant/leuk lijkt, wil ik in staat zijn om naar de detail pagina te gaan, om meer informatie te vergaren over dat specifieke album.
 ## Requirements List 
-*
-*
-*
-*
-*
-*
+* Een pagina waar de gebruiker zijn favorieten albums kan bekijken
+* Een knop waarmee de gebruiker een album aan zijn favorietenlijst kan toevoegen 
+* Omschrijving van een album 
+* Foto van een album
+* Artiest en naam van een album
+* Een formulier waar de gebruiker zijn/haar voorkeuren kan opgeven
+* Een navigatie balk waar de gebruiker door verschillende pagina's kan navigeren
+* Een terug knop
+* Een
 ## Wireflow
 <img src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/matchingApp/public/images/wireframeMatchingApp.png' width='100%' />
+
+
+## Keuze uitleg
+- 
+-
