@@ -11,9 +11,16 @@
 * Foto van een album
 * Artiest en naam van een album
 * Een formulier waar de gebruiker zijn/haar voorkeuren kan opgeven
+* Een verzend knop
 * Een navigatie balk waar de gebruiker door verschillende pagina's kan navigeren
-* Een terug knop
-* Een
+* Een detail pagina
+* Een terug knop 
+* Een verwijder knop
+* Een resultaten pagina 
+* Een _search bar_ waar de gebruiker specifiek kan zoeken naar albums 
+* Een _reset_ knop waar de gebruiker de value van de search input kan resetten 
+ 
+
 ## Wireflow
 <img src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/wireframeMatchingApp.png' width='100%' />
 
@@ -133,6 +140,35 @@ if (window.location.href === 'http://localhost:3333/favorites') {
 
 ## Web API
 Ik heb de Intersection Observer API geïmplementeerd om lazy loading toe te voegen aan de afbeeldingen van de albums op de overzichtspagina's. Simpel gezegd is de Intersection Observer een API die detecteert welke elementen zich in de huidige viewport bevinden.
+
+```CSS
+/* Setting the fallback image as default */
+
+.lazy-background.fallback {
+	background-image: url('../images/fallback.png') !important;
+}
+```
+
+De onderstaande functie wordt uitgevoerd op het moment dat alle HTML en de bijbehorende scripts volledig zijn ingeladen. _Entry_ refereert naar de elemeneten en de _isIntersecting_ kijkt of een element zich bevindt in de viewport. Wanneer _isIntersecting_ true als value heeft verwijderd de functie de fallback image en wordt de album cover ingeladen. 
+
+```JS
+document.addEventListener('DOMContentLoaded', () => {
+	if ('IntersectionObserver' in window) {
+		let lazyBackgroundObserver = new IntersectionObserver((entries, observer) => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					entry.target.classList.remove('fallback')
+					lazyBackgroundObserver.unobserve(entry.target)
+				}
+			})
+		})
+
+		lazyBackgrounds.forEach(lazyBackground => {
+			lazyBackgroundObserver.observe(lazyBackground)
+		})
+	}
+})
+```
 
 <img width='250px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/gif/lazyLoad.gif'> 
 
