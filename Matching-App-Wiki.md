@@ -132,7 +132,7 @@ if (window.location.href === 'http://localhost:3333/favorites') {
 </table>
 
 ## Web API
-Ik heb de Intersection Observer API geïmplementeerd.
+Ik heb de Intersection Observer API geïmplementeerd om lazy loading toe te voegen aan de afbeeldingen van de albums op de overzichtspagina's. Simpel gezegd is de Intersection Observer een API die detecteert welke elementen zich in de huidige viewport bevinden.
 
 <img width='250px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/gif/lazyLoad.gif'> 
 
