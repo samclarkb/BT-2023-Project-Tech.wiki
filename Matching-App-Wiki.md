@@ -73,7 +73,15 @@ br {
   <tr>
     <td align="center" align="top"><h5>If position absolute is supported</h5><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/supportAbsolute.png'></td>
     <td align="center" align="top"><h5>Default</h5><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/fallbackSupport.png'></td>
-   
   </tr>
- 
 </table>
+
+- Ik heb CSS gebruikt o.a. gebruikt om een ontwerp aan mijn formulier te te voegen. Maar wanneer de CSS is uitgeschakeld is het formulier nog steeds goed leesbaar. Dit komt doordat ik gebruik maak van de elementen _fieldset_ en _legend_ binnen het _form_ element.
+
+<table>
+  <tr>
+    <td align="center" align="top"><h5>CSS</h5><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/CSSActive.png'></td>
+    <td align="center" align="top"><h5>No CSS</h5><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/CSSInactive.png'></td>
+  </tr>
+</table>
+ 
