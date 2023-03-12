@@ -71,8 +71,8 @@ br {
 
 <table>
   <tr>
-    <td align="center" align="top"><h5>If position absolute is supported</h5><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/supportAbsolute.png'></td>
-    <td align="center" align="top"><h5>Default</h5><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/fallbackSupport.png'></td>
+    <td align="center" align="top"><p>If position absolute is supported</p><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/supportAbsolute.png'></td>
+    <td align="center" align="top"><p>Default</p><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/fallbackSupport.png'></td>
   </tr>
 </table>
 
@@ -80,8 +80,8 @@ br {
 
 <table>
   <tr>
-    <td align="center" align="top"><h5>CSS</h5><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/CSSActive.png'></td>
-    <td align="center" align="top"><h5>No CSS</h5><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/CSSInactive.png'></td>
+    <td align="center" align="top"><p>CSS</p><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/CSSActive.png'></td>
+    <td align="center" align="top"><p>No CSS</p><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/CSSInactive.png'></td>
   </tr>
 </table>
  
