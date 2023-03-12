@@ -15,7 +15,7 @@
 * Een terug knop
 * Een
 ## Wireflow
-<img src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/matchingApp/public/images/wireframeMatchingApp.png' width='100%' />
+<img src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/wireframeMatchingApp.png' width='100%' />
 
 
 ## Progressive Enhancement uitleg
@@ -48,3 +48,32 @@ br {
 ```
 
 ## Progressive Enhancement Toepassing
+- Ik maak van gebruik van de property _requird_ in mijn input velden om ervoor te zorgen dat de gebruiker alle input velden moet invullen voordat hij/zij het formulier kan versturen. Dit is een functie van HTML, dus ik heb hier geen extra Javascript voor hoeven schrijven.
+
+<img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/required.png'>
+
+- Ik heb voor verschillende CSS properties een fallback geschreven voor het geval ze het niet doen. Niet iedere CSS porperty werkt in iedere browser. Zo wordt Position: absolute bijvoorbeeld niet ondersteund in een aantal browser, dus heb ik hier een fallback voor geschreven.
+
+``` css
+@supports (position: absolute) {
+	.detailPage > a {
+		position: absolute;
+		left: 0;
+		top: 0;
+		padding-bottom: 1em;
+	}
+
+	.detailPage > p:last-of-type {
+		padding-bottom: 5em;
+	}
+}
+``` 
+
+<table>
+  <tr>
+    <td align="center" align="top"><h5>If position absolute is supported</h5><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/supportAbsolute.png'></td>
+    <td align="center" align="top"><h5>Default</h5><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/fallbackSupport.png'></td>
+   
+  </tr>
+ 
+</table>
