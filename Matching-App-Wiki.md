@@ -71,8 +71,8 @@ br {
 
 <table>
   <tr>
-    <td align="center" align="top"><p>If position absolute is supported</p><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/supportAbsolute.png'></td>
-    <td align="center" align="top"><p>Default</p><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/fallbackSupport.png'></td>
+    <td align="center" align="top"><p>If position absolute is supported</p><img width='250px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/supportAbsolute.png'></td>
+    <td align="center" align="top"><p>Default</p><img width='250px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/fallbackSupport.png'></td>
   </tr>
 </table>
 
@@ -80,8 +80,8 @@ br {
 
 <table>
   <tr>
-    <td align="center" align="top"><p>CSS</p><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/CSSActive.png'></td>
-    <td align="center" align="top"><p>No CSS</p><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/CSSInactive.png'></td>
+    <td align="center" align="top"><p>CSS</p><img width='250px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/CSSActive.png'></td>
+    <td align="center" align="top"><p>No CSS</p><img width='250px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/CSSInactive.png'></td>
   </tr>
 </table>
 
@@ -126,10 +126,14 @@ if (window.location.href === 'http://localhost:3333/favorites') {
 
 <table>
   <tr>
-    <td align="center" align="top"><p>Javascript</p><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/active.png'></td>
-    <td align="center" align="top"><p>No Javascript</p><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/inActive.png'></td>
+    <td align="center" align="top"><p>Javascript</p><img width='250px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/active.png'></td>
+    <td align="center" align="top"><p>No Javascript</p><img width='250px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/inActive.png'></td>
   </tr>
 </table>
 
+## Web API
+Ik heb de Intersection Observer API geïmplementeerd.
+
+<img width='250px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/gif/lazyLoad.gif'> 
 
  
