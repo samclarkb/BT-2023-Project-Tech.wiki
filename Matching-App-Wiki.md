@@ -84,4 +84,52 @@ br {
     <td align="center" align="top"><p>No CSS</p><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/CSSInactive.png'></td>
   </tr>
 </table>
+
+- Als de gebruiker een voorkeur opgeeft waaraan geen album is gekoppeld, laat de app het onderstaande scherm zien. De app crasht dus niet wanneer er geen match is. 
+
+<img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/noMatch.png'>
+
+- Met behulp van javascript heb ik ervoor gezorgd dat het icoontje (navigatie balk) van de huidige pagina oplicht. Mocht de gebruiker Javascript uitzetten, lichten de icoontjes niet meer op maar behoudt de navigatie balk wel zijn functie.
+
+```js
+// Highlights the icon of the page of where the user is located
+if (window.location.href === 'http://localhost:3333/favorites') {
+	buttonTwo.classList.add('inActive')
+	buttonOne.classList.add('inActive')
+	buttonThree.classList.add('inActive')
+	buttonFour.classList.add('active')
+} else if (window.location.href === 'http://localhost:3333/all') {
+	buttonTwo.classList.add('inActive')
+	buttonThree.classList.add('active')
+	buttonOne.classList.add('inActive')
+	buttonFour.classList.add('inActive')
+} else if (window.location.href === 'http://localhost:3333/add') {
+	buttonTwo.classList.add('active')
+	buttonOne.classList.add('inActive')
+	buttonThree.classList.add('inActive')
+	buttonFour.classList.add('inActive')
+} else if (
+	window.location.href === 'http://localhost:3333/' ||
+	window.location.href === 'http://localhost:3333/results'
+) {
+	buttonTwo.classList.add('inActive')
+	buttonThree.classList.add('inActive')
+	buttonOne.classList.add('active')
+	buttonFour.classList.add('inActive')
+} else {
+	buttonTwo.classList.add('inActive')
+	buttonOne.classList.add('inActive')
+	buttonThree.classList.add('inActive')
+	buttonFour.classList.add('inActive')
+}
+```
+
+<table>
+  <tr>
+    <td align="center" align="top"><p>Javascript</p><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/active.png'></td>
+    <td align="center" align="top"><p>No Javascript</p><img width='247px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/images/inActive.png'></td>
+  </tr>
+</table>
+
+
  
