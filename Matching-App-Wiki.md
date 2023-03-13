@@ -175,11 +175,56 @@ document.addEventListener('DOMContentLoaded', () => {
 ## Research 
 
 ### EJS
+EJS is een templating engine voor Javascript die het mogelijk maakt om dynamische data te renderen. Ik heb gekozen voor EJS, omdat ik simpel weg al eens eerder gewerkt heb met EJS en ik het niet nodig vond om een nieuwe templating engine te leren. Met app.set zorg ik ervoor dat ik EJS kan gebruiken. 
+
+```js
+app.set('view engine', 'ejs')
+``` 
+Ik gebruik een for loop, omdat ik meer dan één object uit de data array wil laten zien op de pagina. Data refereert naar de array die ik mee geef in mijn index.js. <%= %> is de syntax die je moet gebruiken om dynamische data in te laden in EJS.
+
+```js
+<% for(let i = 0; i < data.length; i++){ %>
+
+<div>
+      <p><%= data[i].Title %></p>
+      <p><%= data[i].Genre %> | <%= data[i].Year %></p>
+</div>
+
+<% } %>
+```
+
+Elementen die ik vaker dan één keer gebruik zet ik om in een component. Die componenten voeg ik toe aan de _partials_ folder en deze componenten laad ik vervolgens op de onderstaande manier in.
+
+```js
+<%- include('partials/navigation') %>
+```
 
 ### Mongoose
 
+```js
+// Mongodb url
+const url = `mongodb+srv://${userName}:${passWord}@Database.ymup0ov.mongodb.net/?retryWrites=true&w=majority`
+
+// Making connection with Mongodb
+mongoose
+	.connect(url, { useNewUrlParser: true, useUnifiedTopology: true })
+	.then(() => {
+		console.log('connected to MongoDB')
+	})
+	.catch(e => {
+		console.log('error', e)
+	})
+```
+
 ### Multer
+Multer is een NPM package die ik gebruik om gebruikers in staat te stellen een album cover  te uploaden.
 
 ### Express ejs layouts
+Express ejs layouts is een NPM package die ervoor zorgt dat ik niet hoef aan te geven waar mijn ejs documenten zich bevinden. Het enige wat je moet doen om het te laten werken is het installeren van de module, require de module en zeggen dat je de module wilt gebruiken door middel van app.use
+
+```js
+const expressLayouts = require('express-ejs-layouts')
+app.use(expressLayouts)
+```
 
  
