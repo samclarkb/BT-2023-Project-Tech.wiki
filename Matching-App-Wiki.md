@@ -200,7 +200,6 @@ Elementen die ik vaker dan één keer gebruik zet ik om in een component. Die co
 ```
 
 ### Mongoose
-
 Nadat je Mongoose hebt geïnstalleerd en een account heb aangemaakt, kan je verbinding maken met de database. Ik zet de url van mijn database in een variable. In deze variable wordt er verwezen naar mijn userName en passWord, deze twee variabelen zijn gedefinieerd in mijn .env file. vervolgens gebruik ik _mongoose.connect_ om een connectie te maken met mijn database. Bij het maken van de verbinding geef ik ook twee options mee. _useNewUrlParser_ omdat de huidige url parser is verouderd en _useUnifiedTopology_ om de nieuwe connection management engine te gebruiken. Wat deze opties precies inhouden weet ik niet, maar ze zijn noodzakelijk om de verbinding met Mongo te maken.
 
 ```js
@@ -217,6 +216,7 @@ mongoose
 		console.log('error', e)
 	})
 ```
+Om iets kunnen doen met de data in de database moet je een schema maken. In dit schema definieer je de types van alle verschillende properties van het object. met _mongoose.model()_ geef je aan naar welke array er gezocht moet worden in de collectie. In mijn geval is dat _Albums_ 
 
 ```js
 const albumSchema = new mongoose.Schema({
@@ -235,7 +235,7 @@ const albumSchema = new mongoose.Schema({
 const Albums = mongoose.model('Albums', albumSchema, 'Albums')
 ```
 
-_Albums_ refereert naar het schema wat ik heb gemaakt in de models.js file.
+_Albums_ refereert naar het schema wat ik heb gemaakt in de models.js file. _.find()_ haalt vervolgens de data uit de database op. Als laatst render ik de pagina _results_ en geeft definieer ik data met de data die ik ophaal uit de database. Nu kan ik met het word _data_, data ophalen op de _results_ pagina.
 
 ```js
 .get('/results', async (req, res) => {
@@ -253,7 +253,7 @@ _.remove()_ is een functie die in dit geval het album met de id van het request 
 	})
 ```
 
-_.findOneAndUpdate()_ is een functie die ik gebruik om een specifiek album te zoeken en de data ervan te veranderen.
+_.findOneAndUpdate()_ is een functie die ik gebruik om een specifiek album te zoeken en de data ervan te veranderen. _$eq:_ kijkt in de geval of de property like _false_ als waarde heeft. Als dit het geval is zet hij de waarde om in _true_ en als dit niet het geval is zet hij de waarde om in _false_.
 
 ```js
 .post('/favorites:id', async (req, res) => {
