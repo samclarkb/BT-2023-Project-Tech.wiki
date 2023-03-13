@@ -265,7 +265,33 @@ _.findOneAndUpdate()_ is een functie die ik gebruik om een specifiek album te zo
 ```
 
 ### Multer
-Multer is een NPM package die ik gebruik om gebruikers in staat te stellen een album cover  te uploaden.
+Multer is een NPM package die ik gebruik om gebruikers in staat te stellen een album cover  te uploaden. Met _destination_ definieer ik waar de images worden opgeslagen. In dit geval worden de afbeeldingen dus opgeslagen in de images folder die in de public folder staat. Daarna definieer de name van de image. Ik voeg de huidige tijd en datum toe aan de image name om dubbele namen te voorkomen.
+
+```js
+// Defing the storage object for Multer
+const storage = multer.diskStorage({
+	// Giving a destination to the uploaded images
+	destination: (req, file, cb) => {
+		cb(null, '../../public/images')
+	},
+	// Giving a file name to the uploaded images
+	// Added the current date to make sure their will be no duplicate images name
+	filename: (req, file, cb) => {
+		console.log('file', file)
+		cb(null, Date.now() + '-' + file.originalname)
+	},
+})
+```
+Vervolgens stop ik de informatie in een variable met behulp van de _multer()_ functie
+
+```js
+const upload = multer({ storage: storage })
+```
+Tot slot geef ik _upload.single('File')_ mee aan het post request 
+
+```js
+.post('/add', upload.single('File'), (req, res) => {
+```
 
 ### Express ejs layouts
 Express ejs layouts is een NPM package die ervoor zorgt dat ik niet hoef aan te geven waar mijn ejs documenten zich bevinden. Het enige wat je moet doen om het te laten werken is het installeren van de module, require de module en zeggen dat je de module wilt gebruiken door middel van app.use
