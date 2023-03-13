@@ -201,6 +201,8 @@ Elementen die ik vaker dan één keer gebruik zet ik om in een component. Die co
 
 ### Mongoose
 
+Nadat je Mongoose hebt geïnstalleerd en een account heb aangemaakt, kan je verbinding maken met de database. Ik zet de url van mijn database in een variable. In deze variable wordt er verwezen naar mijn userName en passWord, deze twee variabelen zijn gedefinieerd in mijn .env file. vervolgens gebruik ik _mongoose.connect_ om een connectie te maken met mijn database. Bij het maken van de verbinding geef ik ook twee options mee. _useNewUrlParser_ omdat de huidige url parser is verouderd en _useUnifiedTopology_ om de nieuwe connection management engine te gebruiken. Wat deze opties precies inhouden weet ik niet, maar ze zijn noodzakelijk om de verbinding met Mongo te maken.
+
 ```js
 // Mongodb url
 const url = `mongodb+srv://${userName}:${passWord}@Database.ymup0ov.mongodb.net/?retryWrites=true&w=majority`
@@ -213,6 +215,48 @@ mongoose
 	})
 	.catch(e => {
 		console.log('error', e)
+	})
+```
+
+```js
+const albumSchema = new mongoose.Schema({
+	Title: String,
+	Artist: String,
+	Genre: String,
+	Year: String,
+	Image: {
+		data: String,
+		contentType: String,
+	},
+	Description: String,
+	Like: Boolean,
+})
+
+const Albums = mongoose.model('Albums', albumSchema, 'Albums')
+```
+
+
+```js
+.get('/results', async (req, res) => {
+		const fetchAlbums = await Albums.find({})
+		res.render('results', { data: fetchAlbums })
+	})
+```
+
+```js
+.post('/delete:id', async (req, res) => {
+		const deleteAlbum = await Albums.find({ _id: req.params.id }).remove()
+		const fetchAlbums = await Albums.find({}).sort({ _id: -1 })
+		res.render('all', { data: fetchAlbums })
+	})
+```
+
+```js
+.post('/favorites:id', async (req, res) => {
+		const updateFavorite = await Albums.findOneAndUpdate({ _id: req.params.id }, [
+			{ $set: { Like: { $eq: [false, '$Like'] } } },
+		])
+		// res.redirect(`/${req.originalUrl}}`, { data: updateFavorite })
 	})
 ```
 
