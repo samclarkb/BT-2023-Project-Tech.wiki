@@ -172,4 +172,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <img width='250px' src='https://github.com/samclarkb/BT-2023-Project-Tech/blob/main/public/gif/lazyLoad.gif'> 
 
+## Research 
+
+### EJS
+
+### Mongoose
+
+### Multer
+
+### Express ejs layouts
+
  
