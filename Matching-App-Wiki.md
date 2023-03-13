@@ -235,6 +235,7 @@ const albumSchema = new mongoose.Schema({
 const Albums = mongoose.model('Albums', albumSchema, 'Albums')
 ```
 
+_Albums_ refereert naar het schema wat ik heb gemaakt in de models.js file.
 
 ```js
 .get('/results', async (req, res) => {
@@ -242,6 +243,7 @@ const Albums = mongoose.model('Albums', albumSchema, 'Albums')
 		res.render('results', { data: fetchAlbums })
 	})
 ```
+_.remove()_ is een functie die in dit geval het album met de id van het request verwijderd uit de database. Vervolgens vraag ik alle albums weer op bij de database en geef ik de geüpdatet versie mee aan de pagina: _all_. ik gebruik _.sort({ _id: -1 })_ om de laatst geposte album boven aan de pagina te renderen.
 
 ```js
 .post('/delete:id', async (req, res) => {
@@ -250,6 +252,8 @@ const Albums = mongoose.model('Albums', albumSchema, 'Albums')
 		res.render('all', { data: fetchAlbums })
 	})
 ```
+
+_.findOneAndUpdate()_ is een functie die ik gebruik om een specifiek album te zoeken en de data ervan te veranderen.
 
 ```js
 .post('/favorites:id', async (req, res) => {
